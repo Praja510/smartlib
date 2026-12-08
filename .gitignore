@@ -1,0 +1,17 @@
+# Flutter / Dart
+.dart_tool/
+.packages
+.pub-cache/
+.pub/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+*.iml
+.idea/
+.vscode/
+
+# Node (folder tools)
+tools/node_modules/
+
+# RAHASIA - jangan pernah diunggah
+tools/serviceAccountKey.json

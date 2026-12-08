@@ -1,0 +1,65 @@
+rules_version = '2';
+
+// Aturan keamanan Cloud Firestore untuk SmartLib.
+// Salin seluruh isi file ini ke Firebase Console > Firestore Database > Rules,
+// lalu tekan "Publish".
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function masuk() {
+      return request.auth != null;
+    }
+
+    function pemilik(uid) {
+      return masuk() && request.auth.uid == uid;
+    }
+
+    function hanyaMengubah(kolom) {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(kolom);
+    }
+
+    // Profil pengguna: hanya pemilik yang boleh membaca dan mengubah.
+    // Email tidak boleh diubah dari aplikasi.
+    match /users/{uid} {
+      allow read: if pemilik(uid);
+      allow create: if pemilik(uid);
+      allow update: if pemilik(uid) && hanyaMengubah(['namaLengkap', 'nim']);
+      allow delete: if false;
+    }
+
+    // Buku: dibaca semua pengguna yang login. Data buku dikelola petugas
+    // lewat Firebase Console. Aplikasi hanya boleh mengubah stokTersedia
+    // sebanyak 1 (booking, pembatalan, kedaluwarsa) dalam batas 0..stokTotal.
+    match /books/{bukuId} {
+      allow read: if masuk();
+      allow update: if masuk()
+        && hanyaMengubah(['stokTersedia'])
+        && (request.resource.data.stokTersedia == resource.data.stokTersedia - 1
+            || request.resource.data.stokTersedia == resource.data.stokTersedia + 1)
+        && request.resource.data.stokTersedia >= 0
+        && request.resource.data.stokTersedia <= resource.data.stokTotal;
+      allow create, delete: if false;
+    }
+
+    // Booking: pengguna hanya melihat booking miliknya, hanya boleh membuat
+    // booking berstatus Aktif, dan hanya boleh mengubah Aktif menjadi
+    // Dibatalkan atau Kedaluwarsa. Status Diambil/Dikembalikan diisi petugas.
+    match /bookings/{bookingId} {
+      allow read: if pemilik(resource.data.uid);
+      allow create: if pemilik(request.resource.data.uid)
+        && request.resource.data.status == 'Aktif';
+      allow update: if pemilik(resource.data.uid)
+        && resource.data.status == 'Aktif'
+        && hanyaMengubah(['status'])
+        && request.resource.data.status in ['Dibatalkan', 'Kedaluwarsa'];
+      allow delete: if false;
+    }
+
+    // Favorit: hanya milik pengguna sendiri.
+    match /favorites/{favoritId} {
+      allow read, delete: if pemilik(resource.data.uid);
+      allow create: if pemilik(request.resource.data.uid);
+      allow update: if false;
+    }
+  }
+}

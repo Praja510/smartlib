@@ -1,0 +1,102 @@
+[
+  {
+    "id": "laskar-pelangi",
+    "judul": "Laskar Pelangi",
+    "penulis": "Andrea Hirata",
+    "penerbit": "Bentang Pustaka",
+    "tahunTerbit": 2005,
+    "kategori": "Novel",
+    "sinopsis": "Kisah sepuluh anak dari keluarga sederhana di Belitung yang bersekolah di sebuah sekolah Muhammadiyah yang hampir ditutup, serta perjuangan guru-guru mereka.",
+    "stokTotal": 3
+  },
+  {
+    "id": "bumi-manusia",
+    "judul": "Bumi Manusia",
+    "penulis": "Pramoedya Ananta Toer",
+    "penerbit": "Hasta Mitra",
+    "tahunTerbit": 1980,
+    "kategori": "Novel",
+    "sinopsis": "Novel pertama Tetralogi Buru yang mengikuti Minke, pemuda pribumi terpelajar pada masa kolonial Hindia Belanda awal abad ke-20.",
+    "stokTotal": 2
+  },
+  {
+    "id": "negeri-5-menara",
+    "judul": "Negeri 5 Menara",
+    "penulis": "Ahmad Fuadi",
+    "penerbit": "Gramedia Pustaka Utama",
+    "tahunTerbit": 2009,
+    "kategori": "Novel",
+    "sinopsis": "Perjalanan Alif dan sahabat-sahabatnya menempuh pendidikan di sebuah pondok pesantren dan bermimpi menaklukkan dunia.",
+    "stokTotal": 2
+  },
+  {
+    "id": "filosofi-teras",
+    "judul": "Filosofi Teras",
+    "penulis": "Henry Manampiring",
+    "penerbit": "Penerbit Buku Kompas",
+    "tahunTerbit": 2018,
+    "kategori": "Pengembangan Diri",
+    "sinopsis": "Pengantar filsafat Stoa untuk kehidupan sehari-hari, membahas cara mengelola emosi negatif dan fokus pada hal yang dapat dikendalikan.",
+    "stokTotal": 2
+  },
+  {
+    "id": "atomic-habits",
+    "judul": "Atomic Habits",
+    "penulis": "James Clear",
+    "penerbit": "Avery",
+    "tahunTerbit": 2018,
+    "kategori": "Pengembangan Diri",
+    "sinopsis": "Panduan membangun kebiasaan baik dan menghentikan kebiasaan buruk melalui perubahan kecil yang konsisten.",
+    "stokTotal": 1
+  },
+  {
+    "id": "clean-code",
+    "judul": "Clean Code",
+    "penulis": "Robert C. Martin",
+    "penerbit": "Prentice Hall",
+    "tahunTerbit": 2008,
+    "kategori": "Pemrograman",
+    "sinopsis": "Prinsip dan praktik menulis kode program yang mudah dibaca, dirawat, dan diuji.",
+    "stokTotal": 2
+  },
+  {
+    "id": "the-pragmatic-programmer",
+    "judul": "The Pragmatic Programmer",
+    "penulis": "Andrew Hunt dan David Thomas",
+    "penerbit": "Addison-Wesley",
+    "tahunTerbit": 1999,
+    "kategori": "Pemrograman",
+    "sinopsis": "Kumpulan nasihat praktis bagi pengembang perangkat lunak, mulai dari kebiasaan kerja hingga perancangan sistem.",
+    "stokTotal": 1
+  },
+  {
+    "id": "design-patterns",
+    "judul": "Design Patterns",
+    "penulis": "Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides",
+    "penerbit": "Addison-Wesley",
+    "tahunTerbit": 1994,
+    "kategori": "Ilmu Komputer",
+    "sinopsis": "Katalog pola desain berorientasi objek yang dapat digunakan ulang untuk menyelesaikan masalah perancangan perangkat lunak.",
+    "stokTotal": 1
+  },
+  {
+    "id": "introduction-to-algorithms",
+    "judul": "Introduction to Algorithms",
+    "penulis": "Thomas H. Cormen dkk.",
+    "penerbit": "MIT Press",
+    "tahunTerbit": 2009,
+    "kategori": "Ilmu Komputer",
+    "sinopsis": "Buku teks algoritma dan struktur data yang membahas analisis, perancangan, dan pembuktian algoritma.",
+    "stokTotal": 3
+  },
+  {
+    "id": "sapiens",
+    "judul": "Sapiens: Riwayat Singkat Umat Manusia",
+    "penulis": "Yuval Noah Harari",
+    "penerbit": "Kepustakaan Populer Gramedia",
+    "tahunTerbit": 2017,
+    "kategori": "Sejarah",
+    "sinopsis": "Tinjauan sejarah umat manusia dari revolusi kognitif, revolusi pertanian, hingga revolusi ilmiah.",
+    "stokTotal": 2
+  }
+]

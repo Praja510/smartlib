@@ -1,0 +1,13 @@
+{
+  "name": "smartlib-tools",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Skrip bantu petugas SmartLib: isi data buku contoh dan catat pengambilan/pengembalian buku.",
+  "scripts": {
+    "seed": "node seed.js",
+    "petugas": "node petugas.js"
+  },
+  "dependencies": {
+    "firebase-admin": "^13.0.0"
+  }
+}
