@@ -97,7 +97,6 @@ class _Ringkasan extends StatelessWidget {
     final skema = Theme.of(context).colorScheme;
     final dipegang = AturanBooking.jumlahDipegang(daftar, sekarang);
     final akhirSuspend = AturanBooking.suspendSampai(daftar);
-    final suspend = akhirSuspend != null && sekarang.isBefore(akhirSuspend);
     final terlambat = daftar.where((b) => b.terlambatKembali(sekarang)).toList();
 
     return Column(
@@ -111,7 +110,7 @@ class _Ringkasan extends StatelessWidget {
             subtitle: const Text('Termasuk booking aktif dan buku yang sedang dipinjam'),
           ),
         ),
-        if (suspend)
+        if (akhirSuspend != null && sekarang.isBefore(akhirSuspend))
           _Peringatan(
             warna: skema.errorContainer,
             warnaTeks: skema.onErrorContainer,
@@ -235,7 +234,7 @@ class _KartuBooking extends StatelessWidget {
                   baris,
                   style: teks.bodyMedium?.copyWith(
                     color: (b.terlambatKembali(sekarang) && baris.startsWith('Kembalikan')) ||
-                            baris.startsWith('Batas ambil terlewati')
+                        baris.startsWith('Batas ambil terlewati')
                         ? skema.error
                         : skema.onSurfaceVariant,
                   ),
@@ -249,7 +248,7 @@ class _KartuBooking extends StatelessWidget {
                   onPressed: memuat ? null : onBatalkan,
                   icon: memuat
                       ? const SizedBox(
-                          width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2))
+                      width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2))
                       : const Icon(Icons.close),
                   label: const Text('Batalkan'),
                 ),

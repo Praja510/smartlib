@@ -42,6 +42,15 @@ class _ProfilScreenState extends State<ProfilScreen> {
           final nama = (p?.namaLengkap ?? authUser?.displayName ?? '').trim();
           final email = p?.email ?? authUser?.email ?? '';
           final nim = p?.nim ?? '';
+          final penggunaProfil = p ??
+              (authUser != null
+                  ? Pengguna(
+                      uid: authUser.uid,
+                      namaLengkap: authUser.displayName ?? '',
+                      email: authUser.email ?? '',
+                      nim: '',
+                    )
+                  : null);
           return ListView(
             padding: const EdgeInsets.all(16),
             children: [
@@ -83,10 +92,12 @@ class _ProfilScreenState extends State<ProfilScreen> {
                       leading: const Icon(Icons.edit_outlined),
                       title: const Text('Edit Profil'),
                       trailing: const Icon(Icons.chevron_right),
-                      onTap: p == null
+                      onTap: penggunaProfil == null
                           ? null
                           : () => Navigator.of(context).push(
-                                MaterialPageRoute(builder: (_) => EditProfilScreen(pengguna: p)),
+                                MaterialPageRoute(
+                                  builder: (_) => EditProfilScreen(pengguna: penggunaProfil),
+                                ),
                               ),
                     ),
                     ListTile(
